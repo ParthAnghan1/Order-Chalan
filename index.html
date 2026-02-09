@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Order Bill Generator</title>
+<link rel="stylesheet" href="style.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+</head>
+<body>
+
+<div class="container">
+<div class="form">
+<h2>Order Entry</h2>
+<input id="orderNo" placeholder="Party Name">
+<input id="gstin" placeholder="GSTIN">
+<input id="address" placeholder="Address">
+<input type="date" id="orderDate" onchange="formatDate()">
+<input id="quality" placeholder="Quality">
+<input id="rate" placeholder="Rate">
+<input id="quantity" placeholder="Quantity">
+<input id="chalan" placeholder="No. of Chalan">
+<input id="totalQty" placeholder="Total Quantity">
+<input id="payment" placeholder="Payment">
+<input id="perDay" placeholder="Approx per Day">
+<input id="delivery" placeholder="Delivery Terms">
+<input id="weaver" placeholder="Weaver">
+<input id="brokerName" placeholder="Broker Name">
+<input id="brokerNo" placeholder="Broker Number">
+<button onclick="generate()">Generate Bill</button>
+</div>
+
+<div class="preview" id="preview">
+<div class="content">
+<h3 style="text-align:center; font-size: 40px;">ORDER DETAIL</h3>
+<p style="font-size: 20px;"><strong>Party Name: </strong><span id="porderNo"></span></p>
+<p style="font-size: 20px;"><strong>GSTIN: </strong><span id="pgstin"></span></p>
+<p style="font-size: 20px;"><strong>Address: </strong><span id="paddress"></span></p>
+<p style="font-size: 20px;"><strong>Date: </strong><span id="porderDate"></span></p>
+<p style="font-size: 20px;"><strong>Quality: </strong><span id="pquality"></span></p>
+<p style="font-size: 20px;"><strong>Rate: </strong><span id="prate"></span></p>
+<p style="font-size: 20px;"><strong>Quantity: </strong><span id="pquantity"></span></p>
+<p style="font-size: 20px;"><strong>No. of Chalan: </strong><span id="pchalan"></span></p>
+<p style="font-size: 20px;"><strong>Total Quantity: </strong><span id="ptotalQty"></span></p>
+
+<script>
+function calculateTotal() {
+  let qty = document.getElementById("pquantity").value || 0;
+  let chalan = document.getElementById("pchalan").value || 0;
+
+  let total = qty * chalan;
+
+  document.getElementById("ptotalQty").innerText = total;
+}
+</script>
+
+<p style="font-size: 20px;"><strong>Payment: </strong><span id="ppayment"></span></p>
+<p style="font-size: 20px;"><strong>Approx / Day: </strong><span id="pperDay"></span></p>
+<p style="font-size: 20px;"><strong>Delivery: </strong><span id="pdelivery"></span></p>
+<p style="font-size: 20px;"><strong>Weaver: </strong><span id="pweaver"></span></p>
+<p style="font-size: 20px;"><strong>Broker: </strong><span id="pbrokerName"></span></p>
+<p style="font-size: 20px;"><strong>Broker Number: </strong><span id="pbrokerNo"></span></p>
+<h3 Style="font-size: small; font-weight: normal;"> THANK YOU SO MUCH FOR CHOSING US AS YOUR SALES PARTNER!</h3>
+<h3 Style="font-size: small; font-weight: normal;"> YOU JUST MADE OUR BUSINESS GROW WITH US.</h3>
+</div>
+</div>
+</div>
+
+<div class="actions">
+<button onclick="download()">Download Image</button>
+<button onclick="share()">Share WhatsApp</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
