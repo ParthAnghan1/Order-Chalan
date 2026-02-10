@@ -54,3 +54,62 @@ if (typeof generate === 'function'){
   }
 }
 // --------------------------------------------
+
+
+// ---- Date format: yyyy-mm-dd -> dd/mm/yyyy ----
+function formatDateToDDMMYYYY(dateStr){
+  if(!dateStr) return "";
+  const parts = dateStr.split("-");
+  if(parts.length !== 3) return dateStr;
+  const [yyyy, mm, dd] = parts;
+  return `${dd}/${mm}/${yyyy}`;
+}
+
+// Override generate to format orderDate before printing
+if (typeof generate === 'function'){
+  const oldGenerate = generate;
+  window.generate = function(){
+    const rawDate = document.getElementById('orderDate')?.value;
+    if(rawDate && document.getElementById('porderDate')){
+      document.getElementById('porderDate').innerText = formatDateToDDMMYYYY(rawDate);
+    }
+    oldGenerate();
+  }
+}
+// --------------------------------------------
+
+// Ensure generated bill shows dd/mm/yyyy
+if (typeof generate === 'function'){
+  const oldGenerate = generate;
+  window.generate = function(){
+    const raw = document.getElementById('orderDate')?.value;
+    if(raw && document.getElementById('porderDate')){
+      document.getElementById('porderDate').innerText = formatDateToDDMMYYYY(raw);
+    }
+    oldGenerate();
+  }
+}
+
+
+// ---------- FORCE BILL DATE FORMAT (dd/mm/yyyy) ----------
+function formatDateToDDMMYYYY(dateStr){
+  if(!dateStr) return "";
+  const p = dateStr.split("-");
+  if(p.length !== 3) return dateStr;
+  return p[2] + "/" + p[1] + "/" + p[0];
+}
+
+// Patch generate() so bill output is ALWAYS formatted AFTER everything else
+if (typeof generate === "function") {
+  const oldGenerate = generate;
+  window.generate = function(){
+    oldGenerate(); // run your original logic first
+
+    // Now FIX the bill output date
+    const raw = document.getElementById("orderDate")?.value;
+    const billDate = document.getElementById("porderDate");
+    if(raw && billDate){
+      billDate.innerText = formatDateToDDMMYYYY(raw);
+    }
+  };
+}
